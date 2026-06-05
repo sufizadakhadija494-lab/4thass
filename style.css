@@ -1,0 +1,400 @@
+body {
+  font-family: Arial;
+  margin: 0;
+  background: #f4f4f4;
+}
+
+nav {
+  background: #333;
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: yellow;
+}
+
+.container {
+  width: 80%;
+  margin: auto;
+  padding: 20px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+input,
+textarea,
+button {
+  padding: 10px;
+}
+
+button {
+  background: #333;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #555;
+}
+
+#courseList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.course-card {
+  background: white;
+  padding: 15px;
+  width: 250px;
+  border-radius: 10px;
+}
+
+.course-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+#courseDetails {
+  margin-top: 20px;
+  background: white;
+  padding: 15px;
+}
+
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+  }
+
+  #courseList {
+    flex-direction: column;
+  }
+}
+script.js
+JavaScript
+// =====================
+// HOME PAGE
+// =====================
+
+const enrollForm = document.getElementById("enrollForm");
+
+if (enrollForm) {
+
+  enrollForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("studentName").value;
+    let age = document.getElementById("studentAge").value;
+    let grade = document.getElementById("gradeLevel").value;
+
+    let message = document.getElementById("message");
+    let summary = document.getElementById("studentSummary");
+
+    if (name === "" || age === "" || grade === "") {
+
+      message.textContent = "Please fill all fields.";
+
+    } else {
+
+      let student = {
+        name: name,
+        age: age,
+        grade: grade
+      };
+
+      message.textContent =
+        `Welcome ${student.name} to Bright Future School!`;
+
+      summary.innerHTML = `
+        <h3>Student Summary</h3>
+        <p>Name: ${student.name}</p>
+        <p>Age: ${student.age}</p>
+        <p>Grade: ${student.grade}</p>
+      `;
+    }
+
+  });
+
+}
+
+
+// =====================
+// PROFILE PAGE
+// =====================
+
+const contactInfo = document.getElementById("contactInfo");
+
+if (contactInfo) {
+
+  document.getElementById("showEmail")
+    .addEventListener("click", function() {
+
+      contactInfo.textContent = "Email: amina@gmail.com";
+
+    });
+
+  document.getElementById("showPhone")
+    .addEventListener("click", function() {
+
+      contactInfo.textContent = "Phone: 0700000000";
+
+    });
+
+  document.getElementById("hideInfo")
+    .addEventListener("click", function() {
+
+      contactInfo.textContent = "Contact info hidden";
+
+    });
+
+  document.getElementById("updateStatus")
+    .addEventListener("click", function() {
+
+      let newStatus =
+        document.getElementById("newStatus").value;
+
+      if (newStatus !== "") {
+
+        document.getElementById("status").textContent =
+          newStatus;
+
+      }
+
+    });
+
+}
+
+
+// =====================
+// COURSES PAGE
+// =====================
+
+const courseList = document.getElementById("courseList");
+
+if (courseList) {
+
+  let courses = [
+
+    {
+      name: "Mathematics",
+      instructor: "Mr. Ahmad",
+      grade: "10",
+      description: "Learn algebra and geometry.",
+      image: "https://via.placeholder.com/250"
+    },
+
+    {
+      name: "Science",
+      instructor: "Ms. Sara",
+      grade: "11",
+      description: "Study biology and chemistry.",
+      image: "https://via.placeholder.com/250"
+    }
+
+  ];
+
+  // Render Courses
+  function renderCourses(courseArray) {
+
+    courseList.innerHTML = "";
+
+    for (let course of courseArray) {
+
+      courseList.innerHTML += `
+        <div class="course-card">
+
+          <img src="${course.image}">
+
+          <h3>${course.name}</h3>
+
+          <p>${course.instructor}</p>
+
+          <button
+            class="detailsBtn"
+            data-name="${course.name}"
+            data-instructor="${course.instructor}"
+            data-grade="${course.grade}"
+            data-description="${course.description}">
+            View Course Details
+          </button>
+
+        </div>
+      `;
+    }
+
+    addDetailsButtons();
+  }
+
+  renderCourses(courses);
+
+  // Details Button
+  function addDetailsButtons() {
+
+    let buttons =
+      document.querySelectorAll(".detailsBtn");
+
+    for (let button of buttons) {
+
+      button.addEventListener("click", function() {
+
+        let details =
+          document.getElementById("courseDetails");
+
+        details.innerHTML = `
+          <h2>${this.dataset.name}</h2>
+          <p>Instructor: ${this.dataset.instructor}</p>
+          <p>Grade: ${this.dataset.grade}</p>
+          <p>${this.dataset.description}</p>
+        `;
+      });
+
+    }
+
+  }
+
+  // Add Course
+  const courseForm =
+    document.getElementById("courseForm");
+
+  courseForm.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name =
+      document.getElementById("courseName").value;
+
+    let instructor =
+      document.getElementById("instructor").value;
+
+    let grade =
+      document.getElementById("courseGrade").value;
+
+    let description =
+      document.getElementById("description").value;
+
+    let image =
+      document.getElementById("image").value;
+
+    if (
+      name === "" ||
+      instructor === "" ||
+      grade === "" ||
+      description === "" ||
+      image === ""
+    ) {
+
+      alert("Please fill all fields");
+
+    } else {
+
+      let newCourse = {
+        name,
+        instructor,
+        grade,
+        description,
+        image
+      };
+
+      courses.push(newCourse);
+
+      renderCourses(courses);
+
+      courseForm.reset();
+    }
+
+  });
+
+  // Filter Buttons
+  let filterButtons =
+    document.querySelectorAll(".filterBtn");
+
+  for (let button of filterButtons) {
+
+    button.addEventListener("click", function() {
+
+      let grade = this.dataset.grade;
+
+      if (grade === "all") {
+
+        renderCourses(courses);
+
+      } else {
+
+        let filteredCourses =
+          courses.filter(function(course) {
+
+            return course.grade === grade;
+
+          });
+
+        renderCourses(filteredCourses);
+      }
+
+    });
+
+  }
+
+}
+
+
+// =====================
+// CONTACT PAGE
+// =====================
+
+const contactForm =
+  document.getElementById("contactForm");
+
+if (contactForm) {
+
+  contactForm.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name =
+      document.getElementById("contactName").value;
+
+    let email =
+      document.getElementById("contactEmail").value;
+
+    let message =
+      document.getElementById("contactMessage").value;
+
+    let result =
+      document.getElementById("contactResult");
+
+    if (
+      name === "" ||
+      email === "" ||
+      message === ""
+    ) {
+
+      alert("Please fill all fields");
+
+    } else {
+
+      result.textContent =
+        "Message sent successfully!";
+
+      contactForm.reset();
+
+    }
+
+  });
+
+}
